@@ -32,6 +32,8 @@ cp crates/mahjong-client/js/storage.js public/storage.js
 cp crates/mahjong-client/js/loading.js public/loading.js
 cp assets/web/favicon.png public/favicon.png
 cp assets/web/index.html public/index.html
+cp LICENSE public/LICENSE.txt
+cp assets/fonts/ShipporiMincho-OFL.txt public/ShipporiMincho-OFL.txt
 
 # Rename assets with a content hash so browsers can cache them immutably
 # (see the Cache-Control headers in vercel.json) without ever serving a
