@@ -32,6 +32,8 @@ cp crates/mahjong-client/js/storage.js public/storage.js
 cp crates/mahjong-client/js/loading.js public/loading.js
 cp assets/web/favicon.png public/favicon.png
 cp assets/web/index.html public/index.html
+cp assets/web/manifest.webmanifest public/manifest.webmanifest
+cp assets/web/icon-180.png assets/web/icon-192.png assets/web/icon-512.png public/
 cp LICENSE public/LICENSE.txt
 cp assets/fonts/ShipporiMincho-OFL.txt public/ShipporiMincho-OFL.txt
 
