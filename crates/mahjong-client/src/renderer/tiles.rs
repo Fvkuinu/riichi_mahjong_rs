@@ -15,7 +15,7 @@ pub(super) fn draw_hand(state: &GameState, font: Option<&Font>, tile_textures: &
         let selected = state.selected_tile == Some(i);
         let riichi_selectable =
             state.riichi_selection_mode && state.riichi_selectable_tiles.contains(&i);
-        let y_offset = if selected { -14.0 } else { 0.0 };
+        let y_offset = if selected { -SELECTED_RAISE } else { 0.0 };
         let riichi_disabled = state.riichi_selection_mode && !riichi_selectable;
         // Swap-calling-forbidden tiles render disabled.
         let swap_forbidden = state.forbidden_discards.contains(&tile.get());
@@ -33,10 +33,10 @@ pub(super) fn draw_hand(state: &GameState, font: Option<&Font>, tile_textures: &
     }
 
     if let Some(drawn) = &state.drawn {
-        let drawn_x = hand_start_x + state.hand.len() as f32 * TILE_W + DRAWN_GAP;
+        let drawn_x = drawn_tile_x(hand_start_x, state.hand.len());
         let selected = state.selected_drawn;
         let riichi_selectable = state.riichi_selection_mode && state.riichi_selectable_drawn;
-        let y_offset = if selected { -14.0 } else { 0.0 };
+        let y_offset = if selected { -SELECTED_RAISE } else { 0.0 };
         let riichi_disabled = state.riichi_selection_mode && !riichi_selectable;
 
         theme::draw_text_centered(

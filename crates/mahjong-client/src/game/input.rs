@@ -517,31 +517,17 @@ impl GameState {
         // Hand clicks use the same centering as the renderer.
         let hand_len = self.hand.len();
         let hand_start_x = crate::renderer::player_hand_start_x(hand_len, &self.melds);
-        let hand_y = crate::renderer::HAND_Y;
-        let tile_w = 48.0;
-        let tile_h = 68.0;
-        let selected_raise = 14.0;
-
         for i in 0..hand_len {
             let x = crate::renderer::player_hand_tile_x(self, i, now);
-            let y = if self.selected_tile == Some(i) {
-                hand_y - selected_raise
-            } else {
-                hand_y
-            };
-            if mx >= x && mx <= x + tile_w && my >= y && my <= y + tile_h {
+            let selected = self.selected_tile == Some(i);
+            if crate::renderer::hand_tile_contains(x, selected, mx, my) {
                 return self.handle_hand_tile_click(i);
             }
         }
 
         if self.drawn.is_some() {
-            let drawn_x = hand_start_x + hand_len as f32 * tile_w + crate::renderer::DRAWN_GAP;
-            let drawn_y = if self.selected_drawn {
-                hand_y - selected_raise
-            } else {
-                hand_y
-            };
-            if mx >= drawn_x && mx <= drawn_x + tile_w && my >= drawn_y && my <= drawn_y + tile_h {
+            let drawn_x = crate::renderer::drawn_tile_x(hand_start_x, hand_len);
+            if crate::renderer::hand_tile_contains(drawn_x, self.selected_drawn, mx, my) {
                 return self.handle_drawn_tile_click();
             }
         }

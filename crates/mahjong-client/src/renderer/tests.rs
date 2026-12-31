@@ -846,3 +846,14 @@ fn own_tedashi_tiles_move_from_pre_discard_origins() {
         );
     }
 }
+
+// Clicks must land on the whole drawn tile, not on a smaller stale area.
+#[test]
+fn drawn_tile_hit_area_covers_the_drawn_sprite() {
+    let x = super::drawn_tile_x(player_hand_start_x(13, &[]), 13);
+    let (right, bottom) = (x + TILE_W - 1.0, HAND_Y + super::TILE_H - 1.0);
+
+    assert!(super::hand_tile_contains(x, false, x + 1.0, HAND_Y + 1.0));
+    assert!(super::hand_tile_contains(x, false, right, bottom));
+    assert!(!super::hand_tile_contains(x, false, right + 2.0, bottom));
+}

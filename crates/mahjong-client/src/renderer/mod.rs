@@ -175,6 +175,24 @@ const BOARD_CENTER_Y: f32 = 380.0;
 pub const HAND_Y: f32 = 662.0;
 /// Gap between the hand and the drawn tile to its right.
 pub const DRAWN_GAP: f32 = 20.0;
+/// How far a selected tile in our hand is lifted.
+const SELECTED_RAISE: f32 = 14.0;
+
+/// Whether a design-space point is on our hand (or drawn) tile whose left
+/// edge is `x`. Hit testing goes through this so it follows the drawn size.
+pub(crate) fn hand_tile_contains(x: f32, selected: bool, mx: f32, my: f32) -> bool {
+    let y = if selected {
+        HAND_Y - SELECTED_RAISE
+    } else {
+        HAND_Y
+    };
+    mx >= x && mx <= x + TILE_W && my >= y && my <= y + TILE_H
+}
+
+/// Left X of the drawn tile, to the right of a hand starting at `hand_start_x`.
+pub(crate) fn drawn_tile_x(hand_start_x: f32, hand_len: usize) -> f32 {
+    hand_start_x + hand_len as f32 * TILE_W + DRAWN_GAP
+}
 
 /// Left X that centers our stable concealed hand when space permits.
 ///
