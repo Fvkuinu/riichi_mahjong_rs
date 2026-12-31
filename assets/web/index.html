@@ -131,6 +131,11 @@
         // mode without declaring it; keep its registration from throwing (#329).
         var register_plugin;
     </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+        }
+    </script>
     <script src="mq_js_bundle.js"></script>
     <script src="ws.js"></script>
     <script src="storage.js"></script>

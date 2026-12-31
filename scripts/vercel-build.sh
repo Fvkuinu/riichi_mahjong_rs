@@ -57,6 +57,13 @@ sed -i "s|src=\"ws.js\"|src=\"ws.${ws_hash}.js\"|" public/index.html
 sed -i "s|src=\"storage.js\"|src=\"storage.${storage_hash}.js\"|" public/index.html
 sed -i "s|src=\"loading.js\"|src=\"loading.${loading_hash}.js\"|" public/index.html
 
+# Offline support: save every file the game needs, under a version that
+# changes whenever any of them does.
+cp assets/web/sw.js public/sw.js
+files=$(cd public && ls | grep -vE '^(index\.html|sw\.js)$' | sed "s|.*|'/&',|" | tr -d '\n')
+version=$(cat public/* | sha1sum | cut -c1-8)
+sed -i "s|__VERSION__|${version}|; s|\[__FILES__\]|['/',${files}]|" public/sw.js
+
 # The online game server URL for the deployed client. Set the
 # MAHJONG_SERVER_URL environment variable in the Vercel project to
 # point the web client at the production server (e.g. wss://.../ws).
