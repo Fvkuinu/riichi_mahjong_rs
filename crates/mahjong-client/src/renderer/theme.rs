@@ -260,17 +260,17 @@ pub fn draw_radial_bg(
 
 /// Final rendered font sizes used by the UI, in design-canvas pixels.
 pub mod font_size {
-    pub const MICRO: u16 = 13;
-    pub const TINY: u16 = 14;
-    pub const CAPTION: u16 = 15;
-    pub const SMALL: u16 = 16;
-    pub const LABEL: u16 = 17;
-    pub const BODY: u16 = 18;
-    pub const BODY_LARGE: u16 = 19;
-    pub const SUBHEADING: u16 = 20;
-    pub const HEADING_SMALL: u16 = 22;
-    pub const HEADING: u16 = 24;
-    pub const HEADING_LARGE: u16 = 25;
+    pub const MICRO: u16 = 16;
+    pub const TINY: u16 = 17;
+    pub const CAPTION: u16 = 18;
+    pub const SMALL: u16 = 19;
+    pub const LABEL: u16 = 20;
+    pub const BODY: u16 = 21;
+    pub const BODY_LARGE: u16 = 22;
+    pub const SUBHEADING: u16 = 23;
+    pub const HEADING_SMALL: u16 = 25;
+    pub const HEADING: u16 = 27;
+    pub const HEADING_LARGE: u16 = 28;
     pub const TITLE_SMALL: u16 = 29;
     pub const TITLE: u16 = 31;
     pub const DISPLAY: u16 = 34;
@@ -298,8 +298,24 @@ pub mod font_size {
 
 /// Measures text at its final rendered size, for manual layout.
 pub fn measure_text_size(font: Option<&Font>, text: &str, font_size: u16) -> TextDimensions {
-    prepare_text(font, text, font_size);
-    measure_text(text, font, font_size, 1.0)
+    let (size, scale) = raster_size(font_size);
+    prepare_text(font, text, size);
+    measure_text(text, font, size, scale)
+}
+
+/// Glyph pixel size and draw scale for a design-space font size. Glyphs are
+/// rasterized near their on-screen size so the camera does not blur them.
+fn raster_size(font_size: u16) -> (u16, f32) {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let ratio = screen_width() * screen_dpi_scale() / super::DESIGN_W;
+        // Quarter steps limit how many atlas sizes a resize can create.
+        let ratio = ((ratio * 4.0).ceil() / 4.0).clamp(1.0, 3.0);
+        let size = (f32::from(font_size) * ratio).round();
+        (size as u16, f32::from(font_size) / size)
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    (font_size, 1.0)
 }
 
 /// Pixel offset used by the text shadow on both axes.
@@ -307,7 +323,8 @@ pub(super) const TEXT_SHADOW_OFFSET: f32 = 1.0;
 
 /// Draws text with a shadow and faux bold (no scaling; internal).
 fn draw_text_raw(font: Option<&Font>, text: &str, x: f32, y: f32, fs: u16, color: Color) {
-    prepare_text(font, text, fs);
+    let (size, scale) = raster_size(fs);
+    prepare_text(font, text, size);
     let draw = |c: Color, dx: f32, dy: f32| {
         draw_text_ex(
             text,
@@ -315,7 +332,8 @@ fn draw_text_raw(font: Option<&Font>, text: &str, x: f32, y: f32, fs: u16, color
             y + dy,
             TextParams {
                 font,
-                font_size: fs,
+                font_size: size,
+                font_scale: scale,
                 color: c,
                 ..Default::default()
             },

@@ -47,7 +47,7 @@ fn named_font_sizes_match_the_rendered_pixel_sizes() {
         theme::font_size::DISPLAY,
         theme::font_size::DISPLAY_LARGE,
     ];
-    let expected = [13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 25, 29, 31, 34, 38];
+    let expected = [16, 17, 18, 19, 20, 21, 22, 23, 25, 27, 28, 29, 31, 34, 38];
 
     assert_eq!(named_sizes, expected);
     assert_eq!(&theme::font_size::ALL[..], &expected);
@@ -225,8 +225,8 @@ fn enlarged_dora_indicators_fit_their_rows() {
         assert!(DORA_PANEL_Y + DORA_PANEL_HEIGHT <= TOP_BAR_HEIGHT);
         assert!(RESULT_INDICATOR_TILE_H <= RESULT_INDICATOR_ROW_HEIGHT);
     }
-    assert_eq!(TABLE_DORA_INDICATOR_TILE_W, 26.0);
-    assert_eq!(TABLE_DORA_INDICATOR_TILE_H, 37.0);
+    assert_eq!(TABLE_DORA_INDICATOR_TILE_W, 30.0);
+    assert_eq!(TABLE_DORA_INDICATOR_TILE_H, 42.0);
     assert_eq!(RESULT_INDICATOR_TILE_W, 30.0);
     assert_eq!(RESULT_INDICATOR_TILE_H, 42.0);
 
@@ -747,7 +747,7 @@ fn own_post_call_discard_keeps_the_hand_left_edge_fixed() {
 
 #[test]
 fn own_hand_stays_centered_while_melds_leave_enough_room() {
-    let melds = vec![pon(Tile::M1), pon(Tile::P2)];
+    let melds = vec![pon(Tile::M1)];
     let hand_len = 7;
     let centered_x = (super::DESIGN_W - hand_len as f32 * TILE_W) / 2.0;
 

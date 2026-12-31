@@ -141,10 +141,10 @@ impl<'a> TileTintContext<'a> {
     }
 }
 
-const TILE_W: f32 = 48.0;
-const TILE_H: f32 = 68.0;
-const SELF_MELD_TILE_W: f32 = 40.0;
-const SELF_MELD_TILE_H: f32 = 56.0;
+const TILE_W: f32 = 66.0;
+const TILE_H: f32 = 92.0;
+const SELF_MELD_TILE_W: f32 = 50.0;
+const SELF_MELD_TILE_H: f32 = 70.0;
 const SELF_MELD_GAP: f32 = 12.0;
 const SELF_MELD_RIGHT_EDGE: f32 = 1220.0;
 const SELF_HAND_MELD_GAP: f32 = 20.0;
@@ -172,7 +172,7 @@ const BOARD_CENTER_X: f32 = DESIGN_W / 2.0;
 const BOARD_CENTER_Y: f32 = 380.0;
 
 /// Top Y of our hand.
-pub const HAND_Y: f32 = 680.0;
+pub const HAND_Y: f32 = 662.0;
 /// Gap between the hand and the drawn tile to its right.
 pub const DRAWN_GAP: f32 = 20.0;
 

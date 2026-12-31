@@ -44,7 +44,7 @@ pub(super) fn draw_hand(state: &GameState, font: Option<&Font>, tile_textures: &
             tr.get(Key::Tsumo),
             drawn_x + TILE_W / 2.0,
             hand_y + y_offset - 8.0,
-            theme::font_size::CAPTION,
+            theme::font_size::HEADING,
             theme::GOLD_LT,
         );
 
@@ -143,7 +143,7 @@ pub(super) fn draw_melds(state: &GameState, tile_textures: &TileTextures) {
 
     let tw = SELF_MELD_TILE_W;
     let th = SELF_MELD_TILE_H;
-    let meld_y: f32 = 692.0;
+    let meld_y: f32 = HAND_Y + TILE_H - SELF_MELD_TILE_H;
     let meld_gap = SELF_MELD_GAP;
     let right_edge = SELF_MELD_RIGHT_EDGE;
 

@@ -4,14 +4,14 @@
 use super::*;
 
 pub(super) const TOP_BAR_HEIGHT: f32 = 50.0;
-pub(super) const DORA_PANEL_Y: f32 = 5.0;
-pub(super) const DORA_PANEL_HEIGHT: f32 = 40.0;
-pub(super) const TABLE_DORA_INDICATOR_TILE_W: f32 = 26.0;
-pub(super) const TABLE_DORA_INDICATOR_TILE_H: f32 = 37.0;
-pub(super) const DISCARD_TILE_W: f32 = 32.0;
-pub(super) const DISCARD_TILE_H: f32 = 44.0;
+pub(super) const DORA_PANEL_Y: f32 = 3.0;
+pub(super) const DORA_PANEL_HEIGHT: f32 = 44.0;
+pub(super) const TABLE_DORA_INDICATOR_TILE_W: f32 = 30.0;
+pub(super) const TABLE_DORA_INDICATOR_TILE_H: f32 = 42.0;
+pub(super) const DISCARD_TILE_W: f32 = 36.0;
+pub(super) const DISCARD_TILE_H: f32 = 50.0;
 /// Center-to-row distance that leaves the riichi stick unobstructed.
-pub(super) const DISCARD_FIRST_ROW_OFFSET: f32 = 130.0;
+pub(super) const DISCARD_FIRST_ROW_OFFSET: f32 = 112.0;
 
 /// Game background: radial felt, brighter at the center.
 pub(super) fn draw_felt_background() {
@@ -69,10 +69,10 @@ pub(super) fn draw_dora_panel(
     let panel_h = DORA_PANEL_HEIGHT;
     let dora_w = TABLE_DORA_INDICATOR_TILE_W;
     let dora_h = TABLE_DORA_INDICATOR_TILE_H;
-    let tiles_x = panel_x + 44.0;
+    let tiles_x = panel_x + 64.0;
     let tiles_y = panel_y + (panel_h - dora_h) / 2.0;
     let sticks_x = tiles_x + 5.0 * (dora_w + 1.0) + 12.0;
-    let panel_w = sticks_x + 64.0 - panel_x;
+    let panel_w = sticks_x + 74.0 - panel_x;
 
     theme::draw_panel(
         panel_x,
@@ -88,8 +88,8 @@ pub(super) fn draw_dora_panel(
         font,
         DoraLabel::Dora.name(state.lang),
         panel_x + 10.0,
-        panel_y + 21.0,
-        theme::font_size::CAPTION,
+        panel_y + 30.0,
+        theme::font_size::SUBHEADING,
         theme::TEXT_DIM,
     );
 
@@ -114,7 +114,7 @@ pub(super) fn draw_dora_panel(
     draw_tile_sprite(
         &tile_textures.stick1000,
         sticks_x,
-        panel_y + 8.0,
+        panel_y + 10.0,
         34.0,
         5.0,
         Color::new(1.0, 1.0, 1.0, 0.75),
@@ -123,14 +123,14 @@ pub(super) fn draw_dora_panel(
         font,
         &format!("×{}", state.riichi_sticks),
         sticks_x + 38.0,
-        panel_y + 14.0,
-        theme::font_size::CAPTION,
+        panel_y + 19.0,
+        theme::font_size::SUBHEADING,
         theme::TEXT_DIM,
     );
     draw_tile_sprite(
         &tile_textures.stick100,
         sticks_x,
-        panel_y + 22.0,
+        panel_y + 31.0,
         34.0,
         5.0,
         Color::new(1.0, 1.0, 1.0, 0.75),
@@ -139,8 +139,8 @@ pub(super) fn draw_dora_panel(
         font,
         &format!("×{}", state.honba),
         sticks_x + 38.0,
-        panel_y + 28.0,
-        theme::font_size::CAPTION,
+        panel_y + 40.0,
+        theme::font_size::SUBHEADING,
         theme::TEXT_DIM,
     );
 }
@@ -156,13 +156,13 @@ pub(super) fn draw_round_center(state: &GameState, font: Option<&Font>, bar_h: f
         None
     };
 
-    let baseline = bar_h / 2.0 + 6.0;
+    let baseline = bar_h / 2.0 + 9.0;
     let gap = 12.0;
-    let gdims = theme::measure_text_size(font, &rule_text, theme::font_size::BODY_LARGE);
-    let rdims = theme::measure_text_size(font, &round_text, theme::font_size::BODY_LARGE);
+    let gdims = theme::measure_text_size(font, &rule_text, theme::font_size::HEADING);
+    let rdims = theme::measure_text_size(font, &round_text, theme::font_size::HEADING);
     let hdims = honba_text
         .as_ref()
-        .map(|t| theme::measure_text_size(font, t, theme::font_size::LABEL));
+        .map(|t| theme::measure_text_size(font, t, theme::font_size::BODY));
 
     let mut total_w = gdims.width + gap + rdims.width;
     if let Some(hd) = &hdims {
@@ -175,7 +175,7 @@ pub(super) fn draw_round_center(state: &GameState, font: Option<&Font>, bar_h: f
         &rule_text,
         start_x,
         baseline,
-        theme::font_size::BODY_LARGE,
+        theme::font_size::HEADING,
         theme::GOLD_LT,
     );
     let round_x = start_x + gdims.width + gap;
@@ -184,7 +184,7 @@ pub(super) fn draw_round_center(state: &GameState, font: Option<&Font>, bar_h: f
         &round_text,
         round_x,
         baseline,
-        theme::font_size::BODY_LARGE,
+        theme::font_size::HEADING,
         theme::GOLD_LT,
     );
     if let Some(honba_text) = &honba_text {
@@ -193,7 +193,7 @@ pub(super) fn draw_round_center(state: &GameState, font: Option<&Font>, bar_h: f
             honba_text,
             round_x + rdims.width + gap,
             baseline,
-            theme::font_size::LABEL,
+            theme::font_size::BODY,
             theme::TEXT_DIM,
         );
     }
@@ -247,11 +247,11 @@ pub(super) fn score_delta_color(delta: i32) -> Color {
 
 /// Top-bar right: standings and score differences, with ours highlighted.
 pub(super) fn draw_score_chips(state: &GameState, font: Option<&Font>, bar_h: f32) {
-    const CHIP_W: f32 = 90.0;
-    const CHIP_H: f32 = 40.0;
+    const CHIP_W: f32 = 112.0;
+    const CHIP_H: f32 = 46.0;
     const GAP: f32 = 7.0;
     const VALUE_GAP: f32 = 4.0;
-    const VALUE_FONT_SIZE: u16 = theme::font_size::CAPTION;
+    const VALUE_FONT_SIZE: u16 = theme::font_size::HEADING_SMALL;
     let chips = score_chip_entries(state);
     let count = chips.len();
     let total = count as f32 * CHIP_W + (count as f32 - 1.0) * GAP;
@@ -282,8 +282,8 @@ pub(super) fn draw_score_chips(state: &GameState, font: Option<&Font>, bar_h: f3
             font,
             &name,
             x + CHIP_W / 2.0,
-            chip_y + 15.0,
-            theme::font_size::MICRO,
+            chip_y + 18.0,
+            theme::font_size::CAPTION,
             theme::TEXT_DIM,
         );
 
@@ -298,7 +298,7 @@ pub(super) fn draw_score_chips(state: &GameState, font: Option<&Font>, bar_h: f3
                 font,
                 &rank_text,
                 value_x,
-                chip_y + 32.0,
+                chip_y + 41.0,
                 VALUE_FONT_SIZE,
                 rank_color,
             );
@@ -306,7 +306,7 @@ pub(super) fn draw_score_chips(state: &GameState, font: Option<&Font>, bar_h: f3
                 font,
                 &delta_text,
                 value_x + rank_width + VALUE_GAP,
-                chip_y + 32.0,
+                chip_y + 41.0,
                 VALUE_FONT_SIZE,
                 score_delta_color(score_delta),
             );
@@ -315,7 +315,7 @@ pub(super) fn draw_score_chips(state: &GameState, font: Option<&Font>, bar_h: f3
                 font,
                 &rank_text,
                 x + CHIP_W / 2.0,
-                chip_y + 32.0,
+                chip_y + 41.0,
                 VALUE_FONT_SIZE,
                 rank_color,
             );
@@ -357,7 +357,7 @@ pub(super) fn format_score(score: i32) -> String {
 /// wind and score plus the hand info.
 pub(super) fn draw_center_panel(state: &GameState, font: Option<&Font>) {
     // A gold-framed panel sized to fit inside the discard pools.
-    let panel_size: f32 = 160.0;
+    let panel_size: f32 = 200.0;
     let half = panel_size / 2.0;
     theme::draw_panel(
         BOARD_CENTER_X - half,
@@ -371,8 +371,7 @@ pub(super) fn draw_center_panel(state: &GameState, font: Option<&Font>) {
 
     let my_wind_idx = state.my_wind_index();
     let my_initial_wind_idx = state.my_initial_wind_index();
-    let label_dist: f32 = 62.0;
-    let detail_line_step: f32 = 16.0;
+    let label_dist: f32 = 86.0;
 
     for rel in 0..state.player_count {
         // rel is the position relative to us. scores/player_labels are
@@ -393,36 +392,20 @@ pub(super) fn draw_center_panel(state: &GameState, font: Option<&Font>) {
             draw_turn_indicator_edge(BOARD_CENTER_X - half, BOARD_CENTER_Y + half, panel_size);
         }
 
+        // Wind and score share one line so both can be large without
+        // running into the hand info in the middle.
         theme::draw_text_centered(
             font,
-            display_wind.name(state.lang),
+            &format!(
+                "{} {}",
+                display_wind.name(state.lang),
+                format_score(score)
+            ),
             BOARD_CENTER_X,
             BOARD_CENTER_Y + label_dist,
-            theme::font_size::LABEL,
+            theme::font_size::HEADING,
             theme::GOLD_LT,
         );
-        let score_label = format_score(score);
-        theme::draw_text_centered(
-            font,
-            &score_label,
-            BOARD_CENTER_X,
-            BOARD_CENTER_Y + label_dist + detail_line_step,
-            theme::font_size::CAPTION,
-            theme::TEXT_DIM,
-        );
-
-        // Show the CPU's level/personality (or the opponent's name) under
-        // the wind and score; rel matches the score chips' CPU numbering.
-        if let Some(detail) = state.player_labels[seat].detail(rel, state.lang) {
-            theme::draw_text_centered(
-                font,
-                &detail,
-                BOARD_CENTER_X,
-                BOARD_CENTER_Y + label_dist + detail_line_step * 2.0,
-                theme::font_size::CAPTION,
-                theme::rgba(0x7a9880, 0.85),
-            );
-        }
 
         set_design_camera();
     }
@@ -438,16 +421,16 @@ pub(super) fn draw_center_panel(state: &GameState, font: Option<&Font>) {
         font,
         &round_text,
         BOARD_CENTER_X,
-        BOARD_CENTER_Y - 8.0,
-        theme::font_size::LABEL,
+        BOARD_CENTER_Y - 10.0,
+        theme::font_size::HEADING,
         theme::TEXT_DIM,
     );
     theme::draw_text_centered(
         font,
         &remaining_text,
         BOARD_CENTER_X,
-        BOARD_CENTER_Y + 18.0,
-        theme::font_size::HEADING_LARGE,
+        BOARD_CENTER_Y + 28.0,
+        theme::font_size::TITLE,
         theme::TEXT_BR,
     );
 }
@@ -490,11 +473,11 @@ pub(super) fn draw_discards(state: &GameState, tile_textures: &TileTextures) {
 
     // Normalized layout in our own view: left-to-right, rows downward.
     let half_width = 3.0 * col_step; // half of six tiles = 108px
-    let stick_offset: f32 = 108.0; // center to the riichi stick
+    let stick_offset: f32 = 100.0; // center to the riichi stick
 
     // Riichi stick draw size (source ~800x117px, shrunk horizontal).
     let stick_w: f32 = 100.0;
-    let stick_h: f32 = 14.0;
+    let stick_h: f32 = 12.0;
 
     let start_x = BOARD_CENTER_X - half_width;
     let start_y = BOARD_CENTER_Y + DISCARD_FIRST_ROW_OFFSET;

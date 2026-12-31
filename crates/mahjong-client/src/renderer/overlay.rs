@@ -18,7 +18,7 @@ use crate::i18n::Key;
 
 /// Y of the status hint under the hand, kept below the hand so it never
 /// overlaps the center discards.
-const HINT_Y: f32 = 772.0;
+const HINT_Y: f32 = 780.0;
 
 // --- Chii/pon option-picker constants ---
 
@@ -40,9 +40,9 @@ const CALL_PANEL_TILE_H: f32 = 62.0;
 /// so the centered discard pool (right edge ~724) stays clear.
 const CALL_PANEL_RIGHT_X_NO_RON: f32 = 980.0;
 /// Bottom Y of the call panel (just above the hand at y = 680).
-const CALL_PANEL_BOTTOM_Y_NO_RON: f32 = 672.0;
+const CALL_PANEL_BOTTOM_Y_NO_RON: f32 = 654.0;
 /// Button baseline Y inside the call panel.
-const CALL_BTN_BASE_Y_NO_RON: f32 = 624.0;
+const CALL_BTN_BASE_Y_NO_RON: f32 = 606.0;
 const CALL_OVERLAY_PANEL_H: f32 = 60.0;
 
 const SELF_CALL_PANEL_GAP: f32 = 8.0;
@@ -275,7 +275,7 @@ pub(super) fn draw_action_buttons(
             tr.get(Key::NormalPlayHint),
             DESIGN_W / 2.0,
             HINT_Y,
-            SMALL_ACTION_FONT_SIZE,
+            ACTION_FONT_SIZE,
             theme::TEXT_DIM,
         );
     }
