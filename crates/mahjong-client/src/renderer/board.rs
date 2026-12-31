@@ -534,21 +534,8 @@ pub(super) fn draw_discards(state: &GameState, tile_textures: &TileTextures) {
 
         for (i, discard) in discards.iter().enumerate() {
             let row = i / 6;
-            let mut tint = if discard.is_tsumogiri {
-                Color::new(0.72, 0.72, 0.72, 1.0)
-            } else {
-                WHITE
-            };
-            // Called tiles draw almost transparent.
-            if discard.is_called {
-                tint.a = 0.28;
-            }
-            tint = visible_tile_tint_with_base(
-                &discard.tile,
-                selected_tile_type,
-                &dora_tile_types,
-                tint,
-            );
+            // Tsumogiri and called tiles are deliberately not dimmed.
+            let tint = visible_tile_tint(&discard.tile, selected_tile_type, &dora_tile_types);
 
             if row != current_row {
                 col_offset = 0.0;
